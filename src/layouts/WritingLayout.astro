@@ -1,20 +1,24 @@
 ---
-import Nav from '../components/Nav.astro';
+import Nav from "../components/Nav.astro";
 
 const { frontmatter } = Astro.props;
 ---
 
-<html lang='en'>
+<html lang="en">
   <head>
-    <meta charset='utf-8' />
-    <meta name='viewport' content='width=device-width, initial-scale=1' />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{frontmatter.title}</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>"
+    />
   </head>
   <body>
     <Nav />
     <main>
-      <article class='writing'>
-        <h1 class='writing-title'>{frontmatter.title}</h1>
+      <article class="writing">
+        <h1 class="writing-title">{frontmatter.title}</h1>
         <slot />
         <!-- This is where your Markdown content will appear -->
       </article>
