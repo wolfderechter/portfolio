@@ -6,125 +6,219 @@ interface Props {
   github: string;
   demo?: string;
   writing?: string;
+  year?: string | number;
+  thumbPosition?: "top" | "center";
+  thumbFit?: "cover" | "contain";
+  thumbBg?: string;
+  eager?: boolean;
 }
 
-const { thumbnail, demo, writing, github, title, description } = Astro.props;
+const {
+  title,
+  description,
+  thumbnail,
+  github,
+  demo,
+  writing,
+  year,
+  thumbPosition = "top",
+  thumbFit = "cover",
+  thumbBg,
+  eager = false,
+} = Astro.props;
 ---
 
-<div class="project">
-  <section class="transition bg-white/10 hover:bg-white/20">
-    <div class="project-body md:pl-10 md:pr-2 md:pt-10 h-full absolute">
-      <h3 class="project-title">{title}</h3>
-      <p class="project-description mt-2 leading-relaxed text-gray-700 mb-3">
-        {description}
-      </p>
-      <div class="flex mt-auto">
+<article class="card">
+  <div
+    class="thumb-wrap"
+    style={thumbBg ? `background-color: ${thumbBg};` : undefined}
+  >
+    <img
+      src={thumbnail}
+      alt={`Screenshot of ${title}`}
+      class={[
+        thumbPosition === "center" ? "img-center" : "img-top",
+        thumbFit === "contain" ? "img-contain" : "img-cover",
+      ].join(" ")}
+      loading={eager ? "eager" : "lazy"}
+    />
+  </div>
+
+  <div class="card-body">
+    <h3 class="card-title">{title}</h3>
+    <p class="card-desc">{description}</p>
+
+    <div class="card-footer">
+      <div class="actions">
         <a
           href={github}
           target="_blank"
-          rel="opener noreferrer"
-          class="flex items-center border bg-[rgb(var(--accent))] text-white py-2 px-4 rounded-full mr-2 hover:scale-105"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
         >
-          GitHub</a
-        >
-        <!-- Hide demo button if empty -->
-        {
-          demo && (
-            <a
-              href={demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center border-[#111827] text-[#111827] py-2 px-4 mr-2 rounded-full hover:scale-105 opacity-70"
-            >
-              Demo
-            </a>
-          )
-        }
-        <!-- Hide writings button if empty -->
-        {
-          writing && (
-            <a
-              href=`/writings/${writing}`
-              target="_self"
-              rel="noopener noreferrer"
-              class="flex items-center border-[#111827] text-[#111827] py-2 px-4 mr-2 rounded-full hover:scale-105 opacity-70"
-            >
-                Read more
-            </a>
-          )
-        }
+          GitHub
+        </a>
+        {demo && (
+          <a
+            href={demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >
+            Demo
+          </a>
+        )}
+        {writing && (
+          <a href={`/writings/${writing}`} class="btn btn-secondary">
+            Read more
+          </a>
+        )}
       </div>
-    </div>
 
-    <img
-      src={thumbnail}
-      alt="Thumbnail of a project I worked on"
-      class="absolute top-[40px] max-w-[60%] -right-8 w-120 rounded-lg shadow-2xl scale-[1.0] transition hover:-translate-x-3 hover:translate-y-3 hover:-rotate-2"
-    />
-  </section>
-</div>
+      {year && <span class="year">{year}</span>}
+    </div>
+  </div>
+</article>
 
 <style>
-  .project {
-    opacity: 1;
-    transform: none;
-    margin-bottom: 12px;
-    width: 800px;
-    max-width: calc(100% - 2rem);
-  }
-
-  .project section {
-    min-height: 300px;
-    background-color: #f3f4f6;
-    max-width: 58rem;
-    border-width: 1px;
-    border-color: rgb(0 0 0 / 0.05);
-    border-radius: 8px;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .project-body {
-    padding-top: 1rem;
-    padding-bottom: 1.75rem;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+  .card {
     display: flex;
     flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid #e6e4dd;
+    border-radius: 12px;
+    overflow: hidden;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .card:hover {
+    border-color: #cfcbc2;
+    box-shadow: 0 8px 24px rgba(24, 24, 27, 0.05);
+  }
+
+  .thumb-wrap {
+    aspect-ratio: 16 / 10;
+    background-color: #f2f0ea;
+    border-bottom: 1px solid #eceae4;
+    overflow: hidden;
+  }
+
+  .thumb-wrap img {
+    width: 100%;
     height: 100%;
-    max-width: 42%;
+    display: block;
+    transition: transform 0.3s ease;
   }
 
-  .project-title {
-    font-size: 1.5rem /* 24px */;
-    line-height: 2rem /* 32px */;
+  .img-cover {
+    object-fit: cover;
+  }
+
+  .img-contain {
+    object-fit: contain;
+    padding: 0.5rem;
+    box-sizing: border-box;
+  }
+
+  .img-top {
+    object-position: top center;
+  }
+
+  .img-center {
+    object-position: center center;
+  }
+
+  .card:hover .thumb-wrap img {
+    transform: scale(1.02);
+  }
+
+  .card-body {
+    padding: 1.25rem 1.35rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card-title {
+    margin: 0 0 0.45rem;
+    font-size: 1.125rem;
     font-weight: 600;
-    margin-bottom: 1rem /* 16px */;
+    letter-spacing: -0.015em;
+    color: #18181b;
   }
 
-  .project section:hover {
-    background-color: #e5e7eb;
+  .card-desc {
+    margin: 0 0 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #52525b;
+    flex: 1;
   }
 
-  @media (max-width: 640px) {
-    .project-body {
-      max-width: 50%;
-    }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
   }
 
-  @media (min-width: 640px) {
-    .project {
-      margin-bottom: 2rem /* 32px */;
-    }
-
-    .project section {
-      padding-right: 2rem;
-    }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
-  @media (min-width: 1024) {
-    .project section {
-      min-height: 21rem /* 336px */;
-    }
+  .year {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #71717a;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid #18181b;
+    outline-offset: 2px;
+  }
+
+  .btn-primary {
+    background-color: #18181b;
+    color: #ffffff;
+    border: 1px solid #18181b;
+  }
+
+  .btn-primary:hover {
+    background-color: #3f3f46;
+    border-color: #3f3f46;
+  }
+
+  .btn-secondary {
+    background-color: #ffffff;
+    color: #3f3f46;
+    border: 1px solid #e2e0d8;
+  }
+
+  .btn-secondary:hover {
+    background-color: #f7f6f2;
+    border-color: #cfcbc2;
+    color: #18181b;
   }
 </style>

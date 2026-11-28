@@ -1,87 +1,218 @@
 ---
+import Layout from "./Layout.astro";
 import Nav from "../components/Nav.astro";
+import "../styles/global.css";
 
 const { frontmatter } = Astro.props;
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{frontmatter.title}</title>
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>"
-    />
-  </head>
-  <body>
+<Layout title={`${frontmatter.title} — Wolf De Rechter`}>
+  <div class="page">
     <Nav />
-    <main>
+
+    <main class="main">
+      <a href="/#projects" class="back-link">← Back to projects</a>
+
       <article class="writing">
         <h1 class="writing-title">{frontmatter.title}</h1>
         <slot />
-        <!-- This is where your Markdown content will appear -->
       </article>
     </main>
-  </body>
-</html>
 
-<style is:global>
-  :root {
-    --accent: 136, 58, 234;
-    --accent-light: 224, 204, 250;
-    --accent-dark: 49, 10, 101;
-    --accent-gradient: linear-gradient(
-      45deg,
-      rgb(var(--accent)),
-      rgb(var(--accent-light)) 30%,
-      white 60%
-    );
-  }
-  html {
-    font-family: system-ui, sans-serif;
-    background: #13151a;
-    color: white;
-  }
-  main {
-    margin: auto;
-    padding: 1rem;
-    margin-top: 4rem;
-    width: 800px;
-    max-width: calc(100% - 2rem);
-    color: white;
-    font-size: 20px;
-    line-height: 1.6;
-    margin-bottom: 6rem;
-  }
-  .writing {
-    max-width: 700px;
+    <footer class="footer">
+      <span>Wolf De Rechter</span>
+      <div class="footer-links">
+        <a href="mailto:wolfderechter@proton.me">Contact</a>
+        <a
+          href="https://github.com/wolfderechter"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+      </div>
+    </footer>
+  </div>
+</Layout>
+
+<style>
+  .page {
+    max-width: 1040px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 1.5rem 4rem;
+  }
+
+  .main {
+    padding-top: 2.5rem;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #52525b;
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+    transition: color 0.15s ease;
+  }
+
+  .back-link:hover,
+  .back-link:focus-visible {
+    color: #18181b;
+    outline: none;
   }
 
   .writing-title {
-    font-size: 2rem;
-    color: rgb(var(--accent-light));
-    text-align: center;
-    margin-bottom: 2rem;
+    margin: 0 0 2rem;
+    font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: #18181b;
   }
-  table {
-    border-collapse: collapse;
+
+  .footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eae8e1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #71717a;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .footer-links a {
+    color: #71717a;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .footer-links a:hover,
+  .footer-links a:focus-visible {
+    color: #18181b;
+    outline: none;
+  }
+</style>
+
+<style is:global>
+  .writing h2 {
+    margin: 2.25rem 0 0.75rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: #18181b;
+  }
+
+  .writing h3 {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #18181b;
+  }
+
+  .writing p {
+    margin: 0 0 1.2rem;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: #3f3f46;
+  }
+
+  .writing a {
+    color: #18181b;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: #cfcbc2;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s ease;
+  }
+
+  .writing a:hover,
+  .writing a:focus-visible {
+    text-decoration-color: #18181b;
+    outline: none;
+  }
+
+  .writing ul,
+  .writing ol {
+    margin: 0 0 1.25rem;
+    padding-left: 1.35rem;
+    color: #3f3f46;
+    line-height: 1.7;
+  }
+
+  .writing li {
+    margin-bottom: 0.35rem;
+  }
+
+  .writing img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #e6e4dd;
+    background-color: #ffffff;
+    margin-top: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .writing pre {
+    border-radius: 10px;
+    border: 1px solid #e6e4dd;
+    padding: 1.15rem 1.25rem;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin: 1.25rem 0 1.5rem;
+  }
+
+  .writing :not(pre) > code {
+    background-color: #f2f0ea;
+    border: 1px solid #e6e4dd;
+    border-radius: 5px;
+    padding: 0.12em 0.38em;
+    font-size: 0.88em;
+    color: #18181b;
+  }
+
+  .writing table {
     width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border: 1px solid #e6e4dd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 1.25rem 0 1.5rem;
+    font-size: 0.94rem;
   }
 
-  th,
-  td {
-    padding: 0.5rem 1rem;
+  .writing th,
+  .writing td {
+    padding: 0.7rem 1rem;
     text-align: left;
+    border-bottom: 1px solid #eceae4;
   }
 
-  th {
-    border-bottom: 1px solid #ddd;
+  .writing th {
+    background-color: #f7f6f2;
+    font-weight: 600;
+    color: #18181b;
   }
 
-  tr:last-child {
-    border-top: 1px solid #ddd;
+  .writing td {
+    color: #3f3f46;
+  }
+
+  .writing tbody tr:last-child td {
+    border-bottom: none;
+    border-top: 1px solid #d6d3cb;
+    font-weight: 600;
+    color: #18181b;
+    background-color: #faf9f6;
   }
 </style>
